@@ -1,0 +1,40 @@
+//modules import
+import express from 'express';
+import bodyParser from 'body-parser';
+import cookieParser from 'cookie-parser';
+import compression from 'compression';
+import cors from 'cors';
+import logger from 'morgan';
+import path from 'path';
+import createError from 'http-errors'
+
+// routes import 
+import userRoutes from './router/user.route';
+import categoryRoute from './router/category.route';
+import serviceRoute from './router/service.route';
+import servicePriceRoute from './router/service_price.route';
+
+const app = express();
+// modules add to app
+app.use(cors({
+    credentials:true
+}))
+app.use(compression());
+app.use(cookieParser());
+app.use(bodyParser.json());
+app.use(express.urlencoded({extended:true}))
+app.use(logger('dev'));
+app.use(express.json())
+app.use(express.static(path.join(__dirname, 'public')));
+
+// paths of routes
+app.use('/user',userRoutes)
+app.use('/categories',categoryRoute)
+app.use('/category',serviceRoute)
+app.use('/service',servicePriceRoute)
+
+app.use(function(req,res,next){
+    next(createError(404))
+})
+
+export default app;
