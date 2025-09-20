@@ -11,7 +11,8 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { data, useNavigate } from "react-router-dom"
+import { data, Link } from "react-router-dom"
+import { EditCategoryLink } from "@/utils/navFunctions"
 
 export type category = {
     id: number
@@ -19,10 +20,6 @@ export type category = {
     services: string[]
 }
 
-function EditCategoryLink(data:category){
-    const navigate = useNavigate();
-    navigate('/dashboard/cateogry/edit/:id',{state:data})
-}
 
 
 export const categoryColumns: ColumnDef<category>[] = [
@@ -92,10 +89,10 @@ export const categoryColumns: ColumnDef<category>[] = [
                         <DropdownMenuItem onClick={() => console.log('View category:', category.id)}>
                             View Category
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => EditCategoryLink(data)}>
+                        <Link key={category} to={`/dashboard/cateogry/edit/${category.id}`}>
                             Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
+                        </Link>
+                        <DropdownMenuItem
                             onClick={() => console.log('Delete category:', category.id)}
                             className="text-red-600"
                         >
